@@ -7,12 +7,14 @@ II of assignment 1 of CSE 358 Computer Vision (February to March 2025).
 
 ![Every stage of the pipeline on a road photo](docs/road_1_steps.png)
 
-**Origin and credits.** A team assignment. The original repository is
-[R4DIOAKTIV/Road-Lane-Detection](https://github.com/R4DIOAKTIV/Road-Lane-Detection),
-made with Hattan Yossri ([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)). The
-course provided the function outline. Hattan wrote the first working Hough
-accumulator, peak picking and line drawing; I wrote the edge detection and
-region-of-interest steps and reworked the Hough and drawing code. This folder
+**Origin and credits.** A team assignment, by Ibrahim Mohamed (me), Ahmed
+Reda ([@reda1609](https://github.com/reda1609)) and Hattan Yossri
+([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)). The original repository is
+[R4DIOAKTIV/Road-Lane-Detection](https://github.com/R4DIOAKTIV/Road-Lane-Detection);
+its commits are Hattan's and mine. The course provided the function outline.
+Hattan wrote the first working Hough accumulator, peak picking and line
+drawing; I wrote the edge detection and region-of-interest steps and reworked
+the Hough and drawing code. This folder
 is a rewrite of that code (see "What changed" below); the approach and the
 parameter choices are the team's.
 

@@ -2,15 +2,18 @@
 
 Three of my assignments from CSE 358 Computer Vision at Alexandria University,
 Faculty of Engineering, Computer and Systems Department (spring
-2025), cleaned up with tests, figures and documentation. Both were team
-assignments; each folder says who wrote what and links the original team
-repository.
+2025), cleaned up with tests, figures and documentation. All three were
+done by the same team of three: Ibrahim Mohamed (me), Ahmed Reda
+([@reda1609](https://github.com/reda1609)) and Hattan Yossri
+([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)). Each folder says who wrote
+what, as far as the original repositories show it, and links the original
+team repository.
 
-| Folder | Assignment | What it is | Team |
-|---|---|---|---|
-| [`lane-detection/`](lane-detection/) | 1, part II (Feb to Mar 2025) | Road lane detection with a Hough transform written from scratch in NumPy | with Hattan Yossri ([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)) |
-| [`inceptionv3-pets/`](inceptionv3-pets/) | 4 (May 2025) | Inception-v3 written layer by layer, with a PyTorch Lightning training and reporting harness, on a 4-class pet expression dataset | with Ahmed Reda ([@reda1609](https://github.com/reda1609)) |
-| [`object-detection/`](object-detection/) | Final (June 2025) | Comparing pretrained Faster R-CNN, YOLOv8m and RF-DETR on COCO val2017 with one evaluation path | with Ahmed Reda and Hattan Yossri |
+| Folder | Assignment | What it is |
+|---|---|---|
+| [`lane-detection/`](lane-detection/) | 1, part II (Feb to Mar 2025) | Road lane detection with a Hough transform written from scratch in NumPy |
+| [`inceptionv3-pets/`](inceptionv3-pets/) | 4 (May 2025) | Inception-v3 written layer by layer, with a PyTorch Lightning training and reporting harness, on a 4-class pet expression dataset |
+| [`object-detection/`](object-detection/) | Final (June 2025) | Comparing pretrained Faster R-CNN, YOLOv8m and RF-DETR on COCO val2017 with one evaluation path |
 
 Headline results, with their conditions (details in each folder):
 
