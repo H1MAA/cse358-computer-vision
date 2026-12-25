@@ -8,3 +8,6 @@ pandas
 pillow
 numpy
 opencv-python
+pycocotools
+ultralytics
+rfdetr
