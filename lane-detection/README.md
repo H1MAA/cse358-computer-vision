@@ -5,7 +5,7 @@ polygon region of interest, then a Hough transform written from scratch in
 NumPy to find the lines, with peak picking and non-maximum suppression. Part
 II of assignment 1 of CSE 358 Computer Vision (February to March 2025).
 
-![Every stage of the pipeline on the synthetic test scene](docs/synthetic_road_steps.png)
+![Every stage of the pipeline on a road photo](docs/road_1_steps.png)
 
 **Origin and credits.** A team assignment. The original repository is
 [R4DIOAKTIV/Road-Lane-Detection](https://github.com/R4DIOAKTIV/Road-Lane-Detection),
@@ -41,19 +41,35 @@ parameter choices are the team's.
 
 ## Results
 
-The figure above is the synthetic test scene from
-`scripts/synthetic_road.py`: a 640x480 drawing of a road with two solid edge
-lines, a dashed centre line, roadside clutter and Gaussian noise (standard
-deviation 8 grey levels). With the default settings the pipeline finds 4
-lines: the left edge line, the dashed centre line, and the right edge line
-twice, once for each side of the painted stripe (its two edges fall 11 rho
-bins apart, just outside the suppression window). The dashed centre line gets
-79 votes against 202 for the strongest line, which is why the threshold is
-35% rather than the 86% the course version used.
+**Road photos.** Five photos from the original team repository, resized to
+640x480 and run with the default settings (`python scripts/make_gallery.py`):
 
-The repository has no real road photos: the images in the original
-repository have no stated source, so they are not copied here. Run it on your
-own photo with `python main.py your_photo.jpg --steps steps.png`.
+![Detected lines on five road photos](docs/real_roads.png)
+
+| Photo | Outcome |
+|---|---|
+| road_1 | Both edge lines of a straight rural road |
+| road_2 | Left edge, dashed centre line and part of the right edge |
+| road_3 | Yellow centre line and right edge; the left edge line is missed, because both sides of the yellow line and the right line take the top places |
+| road_4 | The left lane line and a grass edge; the right line is missed. The horizon is low in this photo, so the fixed triangle does not fit the road |
+| road_5 | Fails: on a paved street, the joints between paving stones outvote the yellow side lines |
+
+So it works on straight, well-marked roads seen from the usual camera
+height, and the failures come from the fixed region of interest and from
+taking the strongest lines without any lane logic. The photos' original
+sources were not recorded in the team repository.
+
+**Synthetic test scene.** `scripts/synthetic_road.py` draws a 640x480 road
+with known lines (two solid edge lines, a dashed centre line, roadside
+clutter, Gaussian noise with standard deviation 8 grey levels); the tests use
+it. The pipeline finds 4 lines there: the left edge line, the dashed centre
+line, and the right edge line twice, once for each side of the painted stripe
+(its two edges fall 11 rho bins apart, just outside the suppression window).
+The dashed centre line gets 79 votes against 202 for the strongest line,
+which is why the threshold is 35% rather than the 86% the course version
+used.
+
+![Every stage on the synthetic scene](docs/synthetic_road_steps.png)
 
 Speed: building the accumulator for the synthetic scene (1,376 edge pixels
 inside the region) takes about 39 ms with the vectorised code against about
@@ -68,6 +84,7 @@ From this folder, with the shared requirements installed
 
 ```
 python main.py path/to/road.jpg --out lanes.png --steps steps.png
+python scripts/make_gallery.py                               # figures for the photos in images/
 python scripts/synthetic_road.py docs/synthetic_road.png     # regenerate the test scene
 python -m pytest tests
 ```
@@ -104,4 +121,5 @@ that the synthetic road's three lane lines are found.
   road; it has to be changed for other camera positions.
 - **No left/right lane logic.** It returns the strongest lines, so a thick
   stripe can come out twice (one line per edge), as in the figure.
-- **Tested on a synthetic scene and unit tests only** in this repository.
+- **Few test photos.** Five photos and one synthetic scene; no labelled
+  data, so there is no accuracy number.

@@ -13,9 +13,10 @@ repository.
 
 Headline results, with their conditions (details in each folder):
 
-- **Lane detection:** finds the two edge lines and the dashed centre line of
-  a synthetic 640x480 road scene; the vectorised Hough accumulator matches a
-  plain per-pixel loop exactly and runs about 14 times faster on that scene.
+- **Lane detection:** finds the lane lines on straight, well-marked roads
+  (two of five test photos fully, two partly) and fails on a paved street;
+  the vectorised Hough accumulator matches a plain per-pixel loop exactly and
+  runs about 14 times faster on a synthetic test scene.
 - **Inception-v3**, trained from scratch on 1000 images (4000 with offline
   augmentation): best validation accuracy 0.444 (16 of 36 images) in both the
   2025 course run and a 2026 rerun of the cleaned code; test accuracy 0.42
