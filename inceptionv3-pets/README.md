@@ -65,11 +65,48 @@ the other three 8x8 branches and the forward pass failed. The fix is
 the original repository, which also added a missing `flatten` before the
 classifier). `tests/test_model.py` has a regression test for it.
 
-## Results (May 2025 run)
+## Results
+
+### December 2026 run (the code in this folder)
+
+The cleaned-up harness was run once, end to end, on a laptop RTX 3060 (6 GB):
+`python train.py --precision 16-mixed`, then `evaluate.py` on the best
+checkpoint. Settings are the May 2025 ones (Adam, learning rate 0.001, batch
+size 64, up to 25 epochs, early stopping on validation loss with patience 12,
+checkpoint chosen on validation accuracy, 3 offline augmented copies per
+training image, so 4000 training images), plus seed 0 and mixed precision so
+batch size 64 fits in 6 GB. Training took about 14 minutes including the
+test evaluation. The per-epoch metrics are in
+[`docs/inceptionv3_2026_metrics.csv`](docs/inceptionv3_2026_metrics.csv).
+
+| Measure | Value | Condition |
+|---|---|---|
+| Best validation accuracy | 0.444 (16 of 36) | epoch 14 of 20 |
+| Validation macro F1 | 0.43 | same checkpoint |
+| Test accuracy | 0.42 (16 of 38) | same checkpoint |
+| Test macro F1 | 0.42 | same checkpoint |
+| Training accuracy at the last epoch | 0.910 | epoch 19, on the augmented training set |
+
+Training stopped after 20 epochs: validation loss was lowest at epoch 7 and
+never improved in the next 12. Validation loss jumped to 49.7 at epoch 2 and
+stayed noisy, and validation accuracy moved between 0.28 and 0.44 while
+training accuracy climbed to 0.91: the same overfitting as in 2025.
+
+![Metrics over epochs, December 2026 run](docs/inceptionv3_2026_curves.png)
+
+![Test confusion matrix, best checkpoint](docs/inceptionv3_2026_test_confusion_matrix.png)
+
+The test accuracy is higher than in 2025 (0.42 against 0.26) mainly because
+this run evaluates the checkpoint with the best validation accuracy, while
+the 2025 evaluation used the last epoch's weights. With 38 test images the
+difference is 6 images, and both runs are a single seed, so it says little
+about the model itself.
+
+### May 2025 run (course submission)
 
 These numbers come from the one training run made for the course, on a Kaggle
 GPU notebook, with the code in this folder before the cleanup (the model
-itself is unchanged). The run has not been repeated since.
+itself is unchanged).
 
 Setup: images resized to 299x299; each training image saved once with 3
 augmented copies (flip, rotation up to 15 degrees, brightness and contrast
@@ -149,7 +186,10 @@ python evaluate.py --checkpoint runs/checkpoints/InceptionV3/<best>.ckpt
 ```
 
 `train.py --help` lists the options; the defaults are the May 2025 settings,
-with seeding added. Outputs go to `runs/`.
+with seeding added. On a 6 GB GPU add `--precision 16-mixed` to fit batch
+size 64. Data loading runs in the main process by default (`--num_workers
+0`): with several worker processes, each loads its own copy of PyTorch, which
+ran a 16 GB laptop out of memory. Outputs go to `runs/`.
 
 Tests (CPU is enough, about 40 s):
 
@@ -186,12 +226,9 @@ instead of redistributing them.
   expressive than one linear layer and adds about 2 M parameters.
 - **The paper's training recipe is not used:** no auxiliary classifier, label
   smoothing or RMSProp.
-- **The cleaned-up harness has not been run end to end.** `train.py`,
-  `evaluate.py` and `inception/lightning_module.py` were restructured in this
-  cleanup (one shared report path, the confusion matrix built from the best
-  checkpoint instead of pooled over every epoch, seeding, working
-  `--augment_copies 0`) and have not been run since. The model, data and
-  report code are covered by the tests.
+- **One run per setting.** Each result above is a single seed; with 36
+  validation and 38 test images, run-to-run variation is likely to be several
+  images.
 
 ## License
 

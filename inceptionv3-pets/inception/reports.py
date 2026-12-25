@@ -13,9 +13,9 @@ import pandas as pd  # noqa: E402
 from sklearn.metrics import classification_report, confusion_matrix  # noqa: E402
 
 CURVE_METRICS = [
-    "train_loss_epoch", "val_loss_epoch",
-    "train_accuracy_epoch", "val_accuracy_epoch",
-    "val_precision_epoch", "val_recall_epoch", "val_f1_epoch",
+    "train_loss", "val_loss",
+    "train_accuracy", "val_accuracy",
+    "val_precision", "val_recall", "val_f1",
 ]
 
 
@@ -57,9 +57,24 @@ def epoch_curves(metrics_csv):
     metric is averaged per epoch over the rows where it is present.
     """
     df = pd.read_csv(metrics_csv)
-    columns = [c for c in CURVE_METRICS if c in df.columns]
-    per_epoch = df.groupby("epoch")[columns].mean()
-    return per_epoch.dropna(how="all")
+    # A metric logged both per step and per epoch appears as "<name>_epoch";
+    # one logged only per epoch appears as "<name>". Use the epoch value.
+    columns = {}
+    for name in CURVE_METRICS:
+        for column in (f"{name}_epoch", name):
+            if column in df.columns:
+                columns[name] = column
+                break
+    per_epoch = df.groupby("epoch")[list(columns.values())].mean()
+    per_epoch.columns = list(columns.keys())
+    per_epoch = per_epoch.dropna(how="all")
+    # A trainer.validate() call after fit() is logged one epoch past the last
+    # training epoch; it is not part of the training curves.
+    train_cols = [c for c in per_epoch.columns if c.startswith("train_")]
+    if train_cols:
+        last_train_epoch = per_epoch[train_cols].dropna(how="all").index.max()
+        per_epoch = per_epoch.loc[:last_train_epoch]
+    return per_epoch
 
 
 def save_curves(metrics_csv, path, title):
@@ -72,7 +87,7 @@ def save_curves(metrics_csv, path, title):
     for ax, name in zip(axes.flat, curves.columns):
         series = curves[name].dropna()
         ax.plot(series.index, series.values, marker="o")
-        ax.set_title(name.replace("_epoch", "").replace("_", " "))
+        ax.set_title(name.replace("_", " "))
         ax.set_xlabel("epoch")
         ax.grid(True)
     for ax in list(axes.flat)[n:]:

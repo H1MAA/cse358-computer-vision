@@ -47,18 +47,21 @@ def test_write_reports(tmp_path):
 
 
 def test_epoch_curves_merge_train_and_val_rows(tmp_path):
-    # Lightning's CSVLogger writes train and validation metrics on separate rows.
+    # Lightning's CSVLogger writes train and validation metrics on separate rows;
+    # train metrics logged per step and per epoch get an "_epoch" suffix,
+    # validation metrics logged only per epoch do not.
     rows = [
         {"epoch": 0, "step": 9, "train_loss_epoch": 1.5, "train_accuracy_epoch": 0.3},
-        {"epoch": 0, "step": 9, "val_loss_epoch": 1.4, "val_accuracy_epoch": 0.35},
+        {"epoch": 0, "step": 9, "val_loss": 1.4, "val_accuracy": 0.35},
         {"epoch": 1, "step": 19, "train_loss_epoch": 1.2, "train_accuracy_epoch": 0.4},
-        {"epoch": 1, "step": 19, "val_loss_epoch": 1.3, "val_accuracy_epoch": 0.40},
+        {"epoch": 1, "step": 19, "val_loss": 1.3, "val_accuracy": 0.40},
+        {"epoch": 2, "step": 19, "val_loss": 1.3, "val_accuracy": 0.40},  # validate() after fit
     ]
     csv = tmp_path / "metrics.csv"
     pd.DataFrame(rows).to_csv(csv, index=False)
     curves = epoch_curves(str(csv))
     assert list(curves.index) == [0, 1]
-    assert curves.loc[1, "val_accuracy_epoch"] == 0.40
-    assert curves.loc[0, "train_loss_epoch"] == 1.5
+    assert curves.loc[1, "val_accuracy"] == 0.40
+    assert curves.loc[0, "train_loss"] == 1.5
     save_curves(str(csv), str(tmp_path / "curves.png"), "demo")
     assert (tmp_path / "curves.png").exists()

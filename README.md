@@ -16,10 +16,12 @@ Headline results, with their conditions (details in each folder):
 - **Lane detection:** finds the two edge lines and the dashed centre line of
   a synthetic 640x480 road scene; the vectorised Hough accumulator matches a
   plain per-pixel loop exactly and runs about 14 times faster on that scene.
-- **Inception-v3:** 0.444 best validation accuracy (16 of 36 images) and 0.26
-  test accuracy (38 images, chance level 0.25) when trained from scratch on
-  1000 images. A frozen ImageNet ResNet50 with a new final layer reached 0.53
-  on the same 38 test images.
+- **Inception-v3**, trained from scratch on 1000 images (4000 with offline
+  augmentation): best validation accuracy 0.444 (16 of 36 images) in both the
+  2025 course run and a 2026 rerun of the cleaned code; test accuracy 0.42
+  (16 of 38) for the 2026 run's best checkpoint and 0.26 for the 2025 run's
+  last checkpoint, against a chance level of 0.25. A frozen ImageNet ResNet50
+  with a new final layer reached 0.53 on the same 38 test images.
 
 ## Setup
 

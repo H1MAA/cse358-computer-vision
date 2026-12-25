@@ -35,8 +35,11 @@ def parse_args():
     p.add_argument("--patience", type=int, default=12, help="early stopping patience on val_loss")
     p.add_argument("--augment_copies", type=int, default=3,
                    help="augmented copies written per training image; 0 trains on the originals")
-    p.add_argument("--num_workers", type=int, default=4)
+    p.add_argument("--num_workers", type=int, default=0,
+                   help="DataLoader worker processes; each loads its own copy of torch, so keep low on small-RAM machines")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--precision", default="32-true",
+                   help='Lightning precision, e.g. "16-mixed" to fit batch 64 on a 6 GB GPU')
     return p.parse_args()
 
 
@@ -85,7 +88,7 @@ def main():
         LearningRateMonitor(logging_interval="epoch"),
     ]
     trainer = L.Trainer(max_epochs=args.max_epochs, callbacks=callbacks, logger=loggers,
-                        log_every_n_steps=10, num_sanity_val_steps=0)
+                        log_every_n_steps=10, num_sanity_val_steps=0, precision=args.precision)
     trainer.fit(module, train_loader, val_loader)
 
     # Re-run validation with the best checkpoint so the report describes one
