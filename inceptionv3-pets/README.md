@@ -1,18 +1,18 @@
-# Inception-v3 from scratch
+# Assignment 4: Inception-v3 from scratch
 
 Inception-v3 written layer by layer in PyTorch, with a PyTorch Lightning
 training and reporting harness, trained from random initialisation on a small
 pet facial expression dataset (4 classes).
 
-**Origin and credits.** This repository holds my parts of a team course
-project from May 2025. The original repository, with all five architectures
+**Origin and credits.** This folder holds my parts of assignment 4 of CSE 358
+Computer Vision (May 2025), a team assignment. The original repository, with all five architectures
 the team implemented, is
 [reda1609/Pets-Expression-Classification](https://github.com/reda1609/Pets-Expression-Classification),
 made with Ahmed Reda ([@reda1609](https://github.com/reda1609)). Ahmed wrote
 the VGG16, ResNet50, MobileNetV1 and DenseNet121 models, most of the original
 test script, and the augmentation recipe that `inception/data.py` still uses.
 I wrote the Inception-v3 model and the Lightning training and reporting
-harness; those are what this repository contains, cleaned up.
+harness; those are what this folder contains, cleaned up.
 
 ## What is in here
 
@@ -68,7 +68,7 @@ classifier). `tests/test_model.py` has a regression test for it.
 ## Results (May 2025 run)
 
 These numbers come from the one training run made for the course, on a Kaggle
-GPU notebook, with the code in this repository before the cleanup (the model
+GPU notebook, with the code in this folder before the cleanup (the model
 itself is unchanged). The run has not been repeated since.
 
 Setup: images resized to 299x299; each training image saved once with 3
@@ -117,7 +117,7 @@ As a comparison, the course run also trained a linear classifier on top of an
 ImageNet-pretrained ResNet50 from torchvision, with every pretrained layer
 frozen. Code: cells 16 to 23 of
 [`kaggle_runs/cv-assignment-test.ipynb`](https://github.com/reda1609/Pets-Expression-Classification/blob/main/kaggle_runs/cv-assignment-test.ipynb)
-in the original repository; it is not part of this repository.
+in the original repository; it is not part of this folder.
 
 Setup: 224x224 inputs with random resized crops and horizontal flips, ImageNet
 normalisation, Adam with learning rate 0.001 on the new layer only, batch
@@ -138,11 +138,11 @@ this task far better than anything a 24 M parameter network can learn from
 ## Run it
 
 Python 3.10 or newer. Install PyTorch for your platform first
-(https://pytorch.org), then:
+(https://pytorch.org), then from this folder:
 
 ```
-pip install -r requirements.txt
-pip install -r requirements-dev.txt     # pytest and the Kaggle CLI
+pip install -r ../requirements.txt
+pip install -r ../requirements-dev.txt  # pytest and the Kaggle CLI
 python scripts/download_data.py         # needs ~/.kaggle/kaggle.json
 python train.py
 python evaluate.py --checkpoint runs/checkpoints/InceptionV3/<best>.ckpt
@@ -163,7 +163,7 @@ python -m pytest
 by Ansh Tanwar, licensed CC BY 4.0: about 1000 face images of dogs, cats,
 rabbits, hamsters, sheep, horses and birds, in four classes (Angry, Other,
 Sad, happy) with train, valid and test folders. The dataset page does not say
-where the images were collected from, so this repository downloads them
+where the images were collected from, so this folder downloads them
 instead of redistributing them.
 
 ## Known limitations
@@ -195,5 +195,5 @@ instead of redistributing them.
 
 ## License
 
-MIT for the code in this repository, see [LICENSE](LICENSE). The dataset is
+MIT for the code in this folder, see [LICENSE](../LICENSE). The dataset is
 not included and keeps its own CC BY 4.0 licence.
