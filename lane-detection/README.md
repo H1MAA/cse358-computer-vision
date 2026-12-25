@@ -41,8 +41,8 @@ parameter choices are the team's.
 
 ## Results
 
-**Road photos.** Five photos from the original team repository, resized to
-640x480 and run with the default settings (`python scripts/make_gallery.py`):
+**Road photos.** Five photos from the CSE 358 assignment materials (original
+source unknown), resized to 640x480 and run with the default settings (`python scripts/make_gallery.py`):
 
 ![Detected lines on five road photos](docs/real_roads.png)
 
@@ -56,8 +56,8 @@ parameter choices are the team's.
 
 So it works on straight, well-marked roads seen from the usual camera
 height, and the failures come from the fixed region of interest and from
-taking the strongest lines without any lane logic. The photos' original
-sources were not recorded in the team repository.
+taking the strongest lines without any lane logic. The photos are from the
+CSE 358 assignment materials; their original source is unknown.
 
 **Synthetic test scene.** `scripts/synthetic_road.py` draws a 640x480 road
 with known lines (two solid edge lines, a dashed centre line, roadside
