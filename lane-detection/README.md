@@ -7,7 +7,7 @@ II of assignment 1 of CSE 358 Computer Vision (February to March 2025).
 
 ![Every stage of the pipeline on a road photo](docs/road_1_steps.png)
 
-**Origin and credits.** A team assignment, by Ibrahim Mohamed (me), Ahmed
+**Origin and credits.** A team assignment, by Ibrahim Hamoda (me), Ahmed
 Reda ([@reda1609](https://github.com/reda1609)) and Hattan Yossri
 ([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)). The original repository is
 [R4DIOAKTIV/Road-Lane-Detection](https://github.com/R4DIOAKTIV/Road-Lane-Detection);

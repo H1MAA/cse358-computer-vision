@@ -5,7 +5,7 @@ training and reporting harness, trained from random initialisation on a small
 pet facial expression dataset (4 classes).
 
 **Origin and credits.** This folder holds my parts of assignment 4 of CSE 358
-Computer Vision (May 2025), a team assignment by Ibrahim Mohamed (me), Ahmed
+Computer Vision (May 2025), a team assignment by Ibrahim Hamoda (me), Ahmed
 Reda ([@reda1609](https://github.com/reda1609)) and Hattan Yossri
 ([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)). The original repository, with
 all five architectures the team implemented, is

@@ -3,7 +3,7 @@
 Three of my assignments from CSE 358 Computer Vision at Alexandria University,
 Faculty of Engineering, Computer and Systems Department (spring
 2025), cleaned up with tests, figures and documentation. All three were
-done by the same team of three: Ibrahim Mohamed (me), Ahmed Reda
+done by the same team of three: Ibrahim Hamoda (me), Ahmed Reda
 ([@reda1609](https://github.com/reda1609)) and Hattan Yossri
 ([@R4DIOAKTIV](https://github.com/R4DIOAKTIV)). Each folder says who wrote
 what, as far as the original repositories show it, and links the original
