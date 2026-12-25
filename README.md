@@ -75,8 +75,9 @@ Setup: images resized to 299x299; each training image saved once with 3
 augmented copies (flip, rotation up to 15 degrees, brightness and contrast
 jitter, occasional grayscale); Adam, learning rate 0.001, batch size 64, up to
 25 epochs, early stopping on validation loss with patience 12, checkpoint
-chosen on validation accuracy. The validation split has 36 images and the
-test split 38, so one image is worth 2.8 and 2.6 percentage points.
+chosen on validation accuracy. The splits have 1000 training, 36 validation
+and 38 test images, so one image is worth 2.8 and 2.6 percentage points on
+validation and test.
 
 | Measure | Value | Condition |
 |---|---|---|
@@ -89,8 +90,7 @@ test split 38, so one image is worth 2.8 and 2.6 percentage points.
 Training stopped after 13 epochs because validation loss was lowest at epoch
 0 and very noisy afterwards (it reached 21.5 at epoch 1). Training accuracy
 kept rising while validation accuracy moved between 0.28 and 0.44, which is
-what overfitting a 24 M parameter network to about a thousand images looks
-like. In short: the architecture works, but this dataset is far too small to
+what overfitting a 24 M parameter network to 1000 images looks like. In short: the architecture works, but this dataset is far too small to
 train it from scratch, and the test result is at chance level.
 
 ![Metrics over epochs, May 2025 run](docs/inceptionv3_2025_metrics_over_epochs.png)
@@ -110,6 +110,30 @@ checkpoint noted.
 
 The spread between the top four is one or two images, so the run does not
 rank them; it shows that none of them learns much from this little data.
+
+### Pretrained baseline (not from scratch)
+
+As a comparison, the course run also trained a linear classifier on top of an
+ImageNet-pretrained ResNet50 from torchvision, with every pretrained layer
+frozen. Code: cells 16 to 23 of
+[`kaggle_runs/cv-assignment-test.ipynb`](https://github.com/reda1609/Pets-Expression-Classification/blob/main/kaggle_runs/cv-assignment-test.ipynb)
+in the original repository; it is not part of this repository.
+
+Setup: 224x224 inputs with random resized crops and horizontal flips, ImageNet
+normalisation, Adam with learning rate 0.001 on the new layer only, batch
+size 64, 25 epochs, keeping the weights with the best validation accuracy.
+
+| Measure | Value | Condition |
+|---|---|---|
+| Best validation accuracy | 0.528 (19 of 36) | over 25 epochs |
+| Test accuracy | 0.53 (20 of 38) | weights with the best validation accuracy |
+| Test macro F1 | 0.43 | "Other" class: 0 of 6 correct |
+
+With 38 test images, 0.53 against 0.26 to 0.32 for the from-scratch models is
+a gap of about 8 to 10 images: suggestive, not a precise measurement. It
+agrees with what one would expect: features learned on ImageNet transfer to
+this task far better than anything a 24 M parameter network can learn from
+1000 images.
 
 ## Run it
 
@@ -144,7 +168,7 @@ instead of redistributing them.
 
 ## Known limitations
 
-- **Too little data for the model.** About a thousand images cannot train
+- **Too little data for the model.** 1000 training images cannot train
   24 M parameters from scratch, and with 36 validation and 38 test images,
   differences of a few points between runs or models are within noise.
 - **Augmentation is done once, offline.** Every epoch sees the same three
